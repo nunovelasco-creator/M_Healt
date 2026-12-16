@@ -49,8 +49,10 @@ jobs:
           def git(*args):
               return subprocess.check_output(['git','-C','.upstream',*args],text=True).strip()
           assert s['upstream']=='cauliflowermossgrape/idrive7-apps'
-          head=git('rev-parse','HEAD')
           old=s['commit']
+          if os.environ.get('GITHUB_EVENT_NAME') == 'push':
+              git('checkout','--detach',old)
+          head=git('rev-parse','HEAD')
           git('merge-base','--is-ancestor',old,head)
           paths=git('diff','--name-only',old,head).splitlines()
           relevant=[p for p in paths if p.startswith('apps/car_vitals/')]
