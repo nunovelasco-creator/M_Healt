@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [ae534418](https://github.com/nunovelasco-creator/M_Healt/commit/ae534418cd244652d3c068678026d8573b09ccfc) — 2026-12-16
+- **Última alteração na main:** [f3def300](https://github.com/nunovelasco-creator/M_Healt/commit/f3def3001a51ea7bd2c74a69e12b2935b030347d) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Base upstream registada:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
@@ -22,6 +22,7 @@ Ainda não há releases versionadas publicadas neste repositório.
 
 ### Histórico recente / Recent changes
 
+- [f3def300](https://github.com/nunovelasco-creator/M_Healt/commit/f3def3001a51ea7bd2c74a69e12b2935b030347d) · 2026-12-16 — Validate original JS plus translation credits and tolerate docs-only commits
 - [ae534418](https://github.com/nunovelasco-creator/M_Healt/commit/ae534418cd244652d3c068678026d8573b09ccfc) · 2026-12-16 — Configure 12-hour guarded upstream qualification and Store publication
 - [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) · 2026-12-16 — docs: mirror original application documentation
 - [f796173b](https://github.com/nunovelasco-creator/M_Healt/commit/f796173b26c50b0efcd731ae27b2d4a54acf47fc) · 2026-12-16 — Import pinned M Vitals source with M&#95;HEALT branding and upstream documentation
