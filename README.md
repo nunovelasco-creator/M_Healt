@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [f3def300](https://github.com/nunovelasco-creator/M_Healt/commit/f3def3001a51ea7bd2c74a69e12b2935b030347d) — 2026-12-16
+- **Última alteração na main:** [32de6748](https://github.com/nunovelasco-creator/M_Healt/commit/32de67489af0cb5bd6f501e4c716aa8a20145f8e) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Base upstream registada:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
 
@@ -13,15 +13,18 @@
 
 | Componente | Versão | Fonte |
 |---|---|---|
-| M&#95;HEALT | 2.28.9 | [Manifesto](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
+| M&#95;HEALT | 2.28.10 | [Manifesto](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
 
 ### Publicações recentes / Recent releases
 
-Ainda não há releases versionadas publicadas neste repositório.
+- [v2.28.9](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.9) — 2026-12-16
+- [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Healt/releases/tag/catalog)
 - [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
 
 ### Histórico recente / Recent changes
 
+- [32de6748](https://github.com/nunovelasco-creator/M_Healt/commit/32de67489af0cb5bd6f501e4c716aa8a20145f8e) · 2026-12-16 — docs: mirror original application documentation
+- [e519596f](https://github.com/nunovelasco-creator/M_Healt/commit/e519596f2cb561032d9d4e699f05fdf80b378002) · 2026-12-16 — Use a larger, clearer M&#95;HEALT launcher icon
 - [f3def300](https://github.com/nunovelasco-creator/M_Healt/commit/f3def3001a51ea7bd2c74a69e12b2935b030347d) · 2026-12-16 — Validate original JS plus translation credits and tolerate docs-only commits
 - [ae534418](https://github.com/nunovelasco-creator/M_Healt/commit/ae534418cd244652d3c068678026d8573b09ccfc) · 2026-12-16 — Configure 12-hour guarded upstream qualification and Store publication
 - [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) · 2026-12-16 — docs: mirror original application documentation
