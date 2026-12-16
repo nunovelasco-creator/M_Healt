@@ -17,6 +17,7 @@
 
 ### Publicações recentes / Recent releases
 
+- [v2.28.10](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.10) — 2026-12-16
 - [v2.28.9](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.9) — 2026-12-16
 - [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Healt/releases/tag/catalog)
 - [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
