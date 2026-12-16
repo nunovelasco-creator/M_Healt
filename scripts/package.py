@@ -25,7 +25,15 @@ with tarfile.open(pkg, "r:gz") as a:
     assert runtime["title"] == "M_HEALT"
     for src in (root / "apps/car_vitals").glob("*.js"):
         target = "app.js" if src.name == "main.js" else src.name
-        assert a.extractfile("package/javascript/" + target).read() == src.read_bytes()
+        actual = a.extractfile("package/javascript/" + target).read()
+        expected = src.read_bytes()
+        if target == "app.js" and actual != expected:
+            assert actual.endswith(expected), "Main source changed in builder"
+            prefix = actual[:-len(expected)].decode("utf-8")
+            assert prefix.endswith("\n") and "\r" not in prefix and "\u2028" not in prefix and "\u2029" not in prefix
+            assert all(line.startswith("// ") for line in prefix.split("\n")[:-1]), "Non-comment builder prefix"
+        else:
+            assert actual == expected, target
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{v}/"
 entry = {"id":"car_vitals","kind":"app","title":"M_HEALT","version":v,

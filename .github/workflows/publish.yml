@@ -154,6 +154,8 @@ jobs:
       UPSTREAM_VERSION: ${{ needs.qualify.outputs.upstream_version }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: qualified-car_vitals
@@ -163,7 +165,12 @@ jobs:
           set -euo pipefail
           git fetch origin main
           test "$(git rev-parse HEAD)" = "$BASE_SHA"
-          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          # Allow concurrent documentation-only commits, never concurrent source/config changes.
+          git merge-base --is-ancestor "$BASE_SHA" origin/main
+          if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ]; then
+            git diff --quiet "$BASE_SHA" origin/main -- . ':!README.md' ':!docs/upstream/**'
+            git checkout --detach origin/main
+          fi
           if [ -s release/candidate.patch ]; then
             git apply --index release/candidate.patch
           fi
@@ -192,7 +199,15 @@ jobs:
               assert not any('oap-sdk' in n for n in t.getnames())
               for src in Path('apps/car_vitals').glob('*.js'):
                   target='app.js' if src.name=='main.js' else src.name
-                  assert t.extractfile('package/javascript/'+target).read()==src.read_bytes()
+                  actual=t.extractfile('package/javascript/'+target).read()
+                  expected=src.read_bytes()
+                  if target=='app.js' and actual!=expected:
+                      assert actual.endswith(expected)
+                      prefix=actual[:-len(expected)].decode('utf-8')
+                      assert prefix.endswith('\n') and '\r' not in prefix and '\u2028' not in prefix and '\u2029' not in prefix
+                      assert all(line.startswith('// ') for line in prefix.split('\n')[:-1])
+                  else:
+                      assert actual==expected, target
               runtime=json.load(t.extractfile('package/javascript/kit/app-spec.json'))
               assert runtime['title']=='M_HEALT'
               assert e['requires']==json.loads(Path('apps/car_vitals/app.json').read_text())['requires']
