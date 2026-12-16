@@ -1,0 +1,38 @@
+name: Candidate upstream qualification
+on:
+  push:
+    branches: ['candidate/upstream-*']
+  pull_request:
+    paths: ['apps/car_vitals/**', 'upstream-sync-state.json', '.github/workflows/candidate-upstream.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests and SDK-free package
+        run: |
+          set -euo pipefail
+          git clone --quiet --filter=blob:none https://github.com/cauliflowermossgrape/idrive7-apps.git .upstream
+          git -C .upstream checkout --detach 24afb6465027f4b4cb342251ae7ae306c8643086
+          python3 scripts/check_branding.py
+          for f in apps/car_vitals/*.js; do node --check "$f"; done
+          python3 scripts/prepare_build.py .upstream
+          (cd .upstream && node kit/tools/test_car_vitals.js && node kit/tools/test_car_vitals_tpms.js && node kit/tools/test_vitals_program.js && python3 kit/tools/build.py --store-no-sdk car_vitals)
+          python3 scripts/package.py .upstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-candidate-2.28.16
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
