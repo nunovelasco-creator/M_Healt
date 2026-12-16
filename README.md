@@ -1,5 +1,33 @@
 # M_HEALT
 
+<!-- M-DOCS:BEGIN -->
+## Estado atual / Current status
+
+> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+
+- **Última alteração na main:** [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) — 2026-12-16
+- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
+- **Base upstream registada:** [f4390c44](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80)
+
+### Versões no código / Source versions
+
+| Componente | Versão | Fonte |
+|---|---|---|
+| M&#95;HEALT | 2.28.9 | [Manifesto](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
+
+### Publicações recentes / Recent releases
+
+Ainda não há releases versionadas publicadas neste repositório.
+- [Consultar versões efetivamente disponíveis na M_STORE](https://github.com/nunovelasco-creator/M_STORE#estado-atual--current-status)
+
+### Histórico recente / Recent changes
+
+- [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) · 2026-12-16 — docs: mirror original application documentation
+- [f796173b](https://github.com/nunovelasco-creator/M_Healt/commit/f796173b26c50b0efcd731ae27b2d4a54acf47fc) · 2026-12-16 — Import pinned M Vitals source with M&#95;HEALT branding and upstream documentation
+- [4efcb82d](https://github.com/nunovelasco-creator/M_Healt/commit/4efcb82dd7fc008ad1bcb9669683bc86f127b9e0) · 2026-12-16 — Initial commit
+
+<!-- M-DOCS:END -->
+
 <!-- M-UPSTREAM-DOCS:BEGIN -->
 ## M_HEALT — adaptação do projeto original
 
