@@ -1,8 +1,26 @@
 'use strict';
 // A display-only G31 layer for the original M Vitals Tyres cards.
 const {Canvas}=require('./kit/canvas');
+const {Recorder,makeLayer:recordLayer,dropLayer}=require('./kit/record');
 const {raw,W,H,P}=require('./g31-asset');
-const cache=new Map();
+const cache=new Map(), recorded=new Map();
+function recorderLayer(w,h) {
+    // Native renderer layers are retained and uploaded once. Skip transparent runs.
+    return recordLayer(w,h,r=>{
+        for(let y=0;y<H;y++) {
+            let x=0;
+            while(x<W) {
+                const index=raw[P+y*W+x], first=x++;
+                while(x<W && raw[P+y*W+x]===index)x++;
+                if(index) {
+                    const left=Math.round(first*w/W),right=Math.round(x*w/W);
+                    const top=Math.round(y*h/H),bottom=Math.round((y+1)*h/H);
+                    if(right>left && bottom>top)r.fillRect(left,top,right-left,bottom-top,Array.from(raw.subarray(index*4,index*4+4)));
+                }
+            }
+        }
+    });
+}
 function makeLayer(w,h) {
     const layer=new Canvas(w,h);
     // Interpolate premultiplied colours so the transparent outline has no black halo.
@@ -20,6 +38,14 @@ function makeLayer(w,h) {
     return layer;
 }
 function drawG31(cv,cx,top,bh) {
+    if(cv instanceof Recorder) {
+        const h=Math.round(bh),w=Math.round(Math.min(234,bh*0.62));
+        if(w<1 || h<1)return;
+        const key=w+'x'+h;
+        if(!recorded.has(key)){if(recorded.size>=4){for(const v of recorded.values())dropLayer(v);recorded.clear();}recorded.set(key,recorderLayer(w,h));}
+        cv.blit(recorded.get(key),Math.round(cx-w/2),Math.round(top));
+        return;
+    }
     const target=cv.canvas || cv, k=cv.canvas ? cv.k : 1;
     const h=Math.round(bh*k), w=Math.round(Math.min(234,bh*0.62)*k);
     if(w<1 || h<1) return;
