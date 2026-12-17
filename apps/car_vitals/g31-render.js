@@ -1,56 +1,69 @@
 'use strict';
-// A display-only G31 layer for the original M Vitals Tyres cards.
+// Preserve both renderer dialects. The native mgu-render protocol does not accept
+// the upstream Recorder.image upload, so cache a single full-colour raster layer
+// at the card's logical pixel size. No low-resolution palette or enlarged blocks.
 const {Canvas}=require('./kit/canvas');
 const {Recorder,makeLayer:recordLayer,dropLayer}=require('./kit/record');
-const {raw,W,H,P}=require('./g31-asset');
-const cache=new Map(), recorded=new Map();
-function recorderLayer(w,h) {
-    // Native renderer layers are retained and uploaded once. Skip transparent runs.
-    return recordLayer(w,h,r=>{
-        for(let y=0;y<H;y++) {
-            let x=0;
-            while(x<W) {
-                const index=raw[P+y*W+x], first=x++;
-                while(x<W && raw[P+y*W+x]===index)x++;
-                if(index) {
-                    const left=Math.round(first*w/W),right=Math.round(x*w/W);
-                    const top=Math.round(y*h/H),bottom=Math.round((y+1)*h/H);
-                    if(right>left && bottom>top)r.fillRect(left,top,right-left,bottom-top,Array.from(raw.subarray(index*4,index*4+4)));
-                }
-            }
-        }
-    });
-}
+const {raw,W,H}=require('./g31-asset');
+const software=new Map(), native=new Map();
+
 function makeLayer(w,h) {
     const layer=new Canvas(w,h);
-    // Interpolate premultiplied colours so the transparent outline has no black halo.
-    for(let y=0;y<h;y++) {
-        const sy=Math.max(0,Math.min(H-1,(y+0.5)*H/h-0.5)), y0=Math.floor(sy), y1=Math.min(H-1,y0+1), fy=sy-y0;
-        for(let x=0;x<w;x++) {
-            const sx=Math.max(0,Math.min(W-1,(x+0.5)*W/w-0.5)), x0=Math.floor(sx), x1=Math.min(W-1,x0+1), fx=sx-x0;
-            const idx=[raw[P+y0*W+x0],raw[P+y0*W+x1],raw[P+y1*W+x0],raw[P+y1*W+x1]];
-            const weight=[(1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy];
-            let a=0,r=0,g=0,b=0;
-            for(let i=0;i<4;i++){const p=idx[i]*4, v=weight[i]*raw[p+3]/255; a+=v;r+=v*raw[p];g+=v*raw[p+1];b+=v*raw[p+2];}
-            if(a>0){const j=(y*w+x)*4;layer.d[j]=Math.round(r/a);layer.d[j+1]=Math.round(g/a);layer.d[j+2]=Math.round(b/a);layer.d[j+3]=Math.round(a*255);}
+    // Fit without stretching the Touring's proportions; centre within the existing
+    // tested footprint. Bilinear interpolation is performed with premultiplied alpha.
+    const scale=Math.min(w/W,h/H), dw=W*scale, dh=H*scale;
+    const left=(w-dw)/2, top=(h-dh)/2;
+    const d=layer.d;
+    for(let y=0;y<h;y++){
+        const py=(y+.5-top)/scale-.5;
+        if(py<-.5||py>H-.5)continue;
+        const sy=Math.max(0,Math.min(H-1,py)), y0=Math.floor(sy),y1=Math.min(H-1,y0+1),fy=sy-y0;
+        for(let x=0;x<w;x++){
+            const px=(x+.5-left)/scale-.5;
+            if(px<-.5||px>W-.5)continue;
+            const sx=Math.max(0,Math.min(W-1,px)),x0=Math.floor(sx),x1=Math.min(W-1,x0+1),fx=sx-x0;
+            const p0=(y0*W+x0)*4,p1=(y0*W+x1)*4,p2=(y1*W+x0)*4,p3=(y1*W+x1)*4;
+            const a0=(1-fx)*(1-fy)*raw[p0+3],a1=fx*(1-fy)*raw[p1+3],
+                a2=(1-fx)*fy*raw[p2+3],a3=fx*fy*raw[p3+3],a=a0+a1+a2+a3;
+            const j=(y*w+x)*4;
+            if(a>0){
+                for(let c=0;c<3;c++)d[j+c]=Math.round((a0*raw[p0+c]+a1*raw[p1+c]+a2*raw[p2+c]+a3*raw[p3+c])/a);
+                d[j+3]=Math.round(a);
+            }
         }
     }
     return layer;
 }
+
+function recorderLayer(w,h) {
+    const pixels=makeLayer(w,h).d, packed=new Uint32Array(pixels.buffer,pixels.byteOffset,w*h);
+    return recordLayer(w,h,r=>{
+        for(let y=0;y<h;y++){
+            let x=0;
+            while(x<w){
+                const start=x++, index=y*w+start, color=packed[index], j=index*4;
+                while(x<w && packed[y*w+x]===color)x++;
+                if(pixels[j+3])r.fillRect(start,y,x-start,1,[pixels[j],pixels[j+1],pixels[j+2],pixels[j+3]]);
+            }
+        }
+    });
+}
+
 function drawG31(cv,cx,top,bh) {
-    if(cv instanceof Recorder) {
-        const h=Math.round(bh),w=Math.round(Math.min(234,bh*0.62));
-        if(w<1 || h<1)return;
-        const key=w+'x'+h;
-        if(!recorded.has(key)){if(recorded.size>=4){for(const v of recorded.values())dropLayer(v);recorded.clear();}recorded.set(key,recorderLayer(w,h));}
-        cv.blit(recorded.get(key),Math.round(cx-w/2),Math.round(top));
+    const w=Math.round(Math.min(234,bh*.62)),h=Math.round(bh);
+    if(w<1||h<1)return;
+    const key=w+'x'+h;
+    if(cv instanceof Recorder){
+        if(!native.has(key)){
+            if(native.size>=4){for(const v of native.values())dropLayer(v);native.clear();}
+            native.set(key,recorderLayer(w,h));
+        }
+        cv.blit(native.get(key),Math.round(cx-w/2),Math.round(top));
         return;
     }
-    const target=cv.canvas || cv, k=cv.canvas ? cv.k : 1;
-    const h=Math.round(bh*k), w=Math.round(Math.min(234,bh*0.62)*k);
-    if(w<1 || h<1) return;
-    const key=w+'x'+h;
-    if(!cache.has(key)){if(cache.size>=4)cache.clear();cache.set(key,makeLayer(w,h));}
-    target.blit(cache.get(key),Math.round(cx*k-w/2),Math.round(top*k));
+    const target=cv.canvas||cv,k=cv.canvas?cv.k:1,sw=Math.round(w*k),sh=Math.round(h*k),softKey=sw+'x'+sh;
+    if(sw<1||sh<1)return;
+    if(!software.has(softKey)){if(software.size>=4)software.clear();software.set(softKey,makeLayer(sw,sh));}
+    target.blit(software.get(softKey),Math.round(cx*k-sw/2),Math.round(top*k));
 }
 module.exports={drawG31,makeLayer};

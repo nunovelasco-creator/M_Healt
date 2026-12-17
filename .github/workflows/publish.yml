@@ -7,6 +7,7 @@ on:
       - '.github/workflows/publish.yml'
       - 'apps/car_vitals/**'
       - 'scripts/**'
+      - 'branding/g31-hd.webp'
   schedule:
     - cron: '11 6,18 * * *'
 permissions:
@@ -35,6 +36,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install build-only image decoder
+        run: python -m pip install Pillow==12.3.0
       - name: Fetch and integrate non-overlapping source changes
         id: plan
         env:
@@ -158,6 +161,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.3.0
       - uses: actions/download-artifact@v4
         with:
           name: qualified-car_vitals
@@ -210,6 +217,8 @@ jobs:
                       assert all(line.startswith('// ') for line in prefix.split('\n')[:-1])
                   else:
                       assert actual==expected, target
+              from scripts.g31_texture import texture_module
+              assert t.extractfile('package/javascript/g31-pixels.js').read()==texture_module(Path('branding/g31-hd.webp'))
               runtime=json.load(t.extractfile('package/javascript/kit/app-spec.json'))
               assert runtime['title']=='M_HEALT'
               assert e['requires']==json.loads(Path('apps/car_vitals/app.json').read_text())['requires']

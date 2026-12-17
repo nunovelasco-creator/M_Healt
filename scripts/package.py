@@ -21,6 +21,8 @@ with tarfile.open(pkg, "r:gz") as a:
     assert manifest["name"] == "car_vitals" and manifest["version"] == v
     expected_icon = icon.read_bytes()
     assert a.extractfile("package/rhmiData/variantGroups/Common/images/car_vitals_icon.png").read() == expected_icon
+    from g31_texture import texture_module
+    assert a.extractfile("package/javascript/g31-pixels.js").read() == texture_module(root / "branding/g31-hd.webp")
     runtime = json.load(a.extractfile("package/javascript/kit/app-spec.json"))
     assert runtime["title"] == "M_HEALT"
     for src in (root / "apps/car_vitals").glob("*.js"):

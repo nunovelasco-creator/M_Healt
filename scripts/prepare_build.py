@@ -11,6 +11,8 @@ root = Path(__file__).resolve().parents[1]
 upstream = Path(sys.argv[1]).resolve()
 app = upstream / "apps/car_vitals"
 shutil.copytree(root / "apps/car_vitals", app, dirs_exist_ok=True)
+from g31_texture import texture_module
+(app / "g31-pixels.js").write_bytes(texture_module(root / "branding/g31-hd.webp"))
 build = upstream / "kit/tools/build.py"
 s = build.read_text(encoding="utf-8")
 def once(old, new):

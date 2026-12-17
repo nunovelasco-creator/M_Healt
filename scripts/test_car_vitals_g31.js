@@ -230,6 +230,14 @@ async function boot(dir, over, mutate) {
                 b.layer.h > 300 && b.layer.w >= 180 && b.layer.w <= 234);
             assert.equal(layers.length, 1, 'one cached G31 layer');
             const car=layers[0], body=car.layer;
+            assert(body.words.byteLength < 3*1024*1024, 'bounded cached HD layer upload');
+            const raster=require(path.join(KIT,'record')).softLayer(body), pixels=raster.d;
+            const colours=new Set();
+            let transparent=0;
+            for(let i=0;i<pixels.length;i+=4){if(pixels[i+3]===0)transparent++;if(pixels[i+3]===255)colours.add((pixels[i]<<16)|(pixels[i+1]<<8)|pixels[i+2]);}
+            assert(transparent>0 && colours.size>500, 'HD full-colour transparent raster');
+            await tp.draw();
+            assert(tp.blits().some(b=>b.layer===body), 'car raster cached across live redraws');
             const frontY=car.y+54, rearY=car.y+body.h-114;
             const tyreCalls=calls.filter(c=>/^BAT |^target |^no target$|^(?:--|-?\\d+)\\u00b0[CF]$/.test(c.str) || c.opts.font==='num' && c.size>=56 || /^ (?:bar|psi|kPa)$/.test(c.str));
             const footprint={minX:car.x,maxX:car.x+body.w,minY:car.y,maxY:car.y+body.h};

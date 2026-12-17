@@ -1,7 +1,7 @@
 name: Qualify G31 Tyres candidate
 on:
   push:
-    branches: ['candidate/g31-tyres-art']
+    branches: ['candidate/g31-tyres-art','candidate/g31-hd-artwork']
 permissions:
   contents: read
 jobs:
@@ -17,16 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install build-only image decoder
+        run: python -m pip install Pillow==12.3.0
       - name: Validate source and original regressions
         run: |
           set -euo pipefail
           python scripts/check_branding.py
           for f in apps/car_vitals/*.js; do node --check "$f"; done
-          node -e "require('./apps/car_vitals/g31-asset')"
           git clone --quiet https://github.com/cauliflowermossgrape/idrive7-apps.git .upstream
           git -C .upstream checkout --detach 24afb6465027f4b4cb342251ae7ae306c8643086
           python scripts/prepare_build.py .upstream
           cd .upstream
+          node -e "const a=require('./apps/car_vitals/g31-asset'); if(a.W!==300||a.H!==571)throw Error('Low-resolution artwork')"
           node kit/tools/test_car_vitals.js
           node kit/tools/test_vitals_program.js
           python kit/tools/build.py --store-no-sdk car_vitals

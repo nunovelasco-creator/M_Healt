@@ -1168,7 +1168,7 @@ mgu.run({
             const p = G.panel(cv, t, x, y, w, h, 'Tyres');
             const unitP = pU(), dec = pressU()[4];
             const cx = x + w / 2, top = y + 70, bh = h - 100 + G.toMargin(p.h - h, 26), bw = 150;     // rear tyres: G.MARGIN over the panel's real bottom
-            // body: rounded shell, windscreen + rear window, FRONT marker
+            // Full-colour G31 artwork, transparent margins and original wheel readouts.
             drawG31(cv, cx, top, bh);
             const tyw = 34, tyh = 84, big = w > 900;
             const corners = [['FL', -1, top + 30], ['FR', 1, top + 30], ['RL', -1, top + bh - 30 - tyh], ['RR', 1, top + bh - 30 - tyh]];
@@ -1213,7 +1213,7 @@ mgu.run({
             const p = G.panel(cv, t, x, y, w, h, 'Tyres');
             const unitP = pU(), dec = pressU()[4];
             const cx = x + w / 2, top = y + 70, bh = h - 100 + G.toMargin(p.h - h, 26), bw = 150;
-            // body: same shell, windscreen + rear window, FRONT marker as the plain card
+            // Same full-colour G31 artwork as the plain card.
             drawG31(cv, cx, top, bh);
             const tyw = 34, tyh = 84, big = w > 900;
             const frontDrop = 24;
