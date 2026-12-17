@@ -29,3 +29,12 @@ once("    parser.add_argument('apps', nargs='*')",
 once("build(i, args.language, preview_only=args.preview_only)",
      "build(i, args.language, preview_only=args.preview_only, store_no_sdk=args.store_no_sdk)")
 build.write_text(s, encoding="utf-8")
+
+# Preserve original test coverage while updating the assertions for the intended G31 artwork.
+# Refuse to overlay tests on an unexpected upstream revision.
+test = upstream / "kit/tools/test_car_vitals.js"
+original = test.read_text(encoding="utf-8")
+import subprocess
+expected = subprocess.check_output(["git","hash-object",str(test)],text=True).strip()
+assert expected == "2ff92bfb2370dfe3a0aaf43b5950f3b2fb15a4fe", "Upstream tyre layout test changed; review required"
+shutil.copyfile(root / "scripts/test_car_vitals_g31.js", test)
