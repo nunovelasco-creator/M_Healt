@@ -15,7 +15,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [149cc9d4](https://github.com/nunovelasco-creator/M_Healt/commit/149cc9d4874529fe1f82c33820770ac11bc51df2) — 2026-12-17
+- **Latest change on main:** [910608f2](https://github.com/nunovelasco-creator/M_Healt/commit/910608f2e87321091b120faee6d368fe6e2eb510) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -23,10 +23,11 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 | Component | Version | Source |
 |---|---|---|
-| M&#95;HEALT | 2.28.17 | [Manifest](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
+| M&#95;HEALT | 2.28.18 | [Manifest](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
 
 ### Recent releases
 
+- [v2.28.17](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.17) — 2026-12-17
 - [v2.28.16](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.16) — 2026-12-16
 - [v2.28.10](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.10) — 2026-12-16
 - [v2.28.9](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.9) — 2026-12-16
@@ -35,14 +36,14 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [910608f2](https://github.com/nunovelasco-creator/M_Healt/commit/910608f2e87321091b120faee6d368fe6e2eb510) · 2026-12-17 — Remove launcher backplate and glow from M&#95;Healt 2.28.18
+- [de09a549](https://github.com/nunovelasco-creator/M_Healt/commit/de09a5497fb2113401813060070b86c9e4030f33) · 2026-12-17 — Qualify foreground-only launcher artwork without changing application logic
 - [149cc9d4](https://github.com/nunovelasco-creator/M_Healt/commit/149cc9d4874529fe1f82c33820770ac11bc51df2) · 2026-12-17 — docs: mirror original application documentation
 - [eeb86082](https://github.com/nunovelasco-creator/M_Healt/commit/eeb8608275af9f5b3bf65f7e2248ef8851e0a919) · 2026-12-17 — Refresh approved M&#95;HEALT launcher icon for 2.28.17
 - [084f1905](https://github.com/nunovelasco-creator/M_Healt/commit/084f1905d54a9cd7f8d99221898bd192286cf125) · 2026-12-17 — docs: mirror original application documentation
 - [8f1a489a](https://github.com/nunovelasco-creator/M_Healt/commit/8f1a489a5cd2904d81d579d30be98ed02ac9682e) · 2026-12-17 — docs: keep generated English strings safe in Python templates
 - [db4e6c0d](https://github.com/nunovelasco-creator/M_Healt/commit/db4e6c0d34af0b756a76293fce41e8dca6fe2195) · 2026-12-17 — docs: use English-only README content and templates
 - [2ae1d22f](https://github.com/nunovelasco-creator/M_Healt/commit/2ae1d22f50ecedc91b50794482695397b69d0f03) · 2026-12-17 — docs: use English-only README content and templates
-- [d0d79e82](https://github.com/nunovelasco-creator/M_Healt/commit/d0d79e82f04c30353c7d35baea13c3a289dd7563) · 2026-12-17 — docs: use English-only README content and templates
-- [0f391af0](https://github.com/nunovelasco-creator/M_Healt/commit/0f391af0f3ed6cb5efb99ef2ab410480df67f4e3) · 2026-12-16 — docs: mirror original application documentation
 
 <!-- M-DOCS:END -->
 
