@@ -27,11 +27,11 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent releases
 
+- [v2.28.22](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.22) — 2026-12-17
 - [v2.28.21](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.21) — 2026-12-17
 - [v2.28.20](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.20) — 2026-12-17
 - [v2.28.19](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.19) — 2026-12-17
 - [v2.28.18](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.18) — 2026-12-17
-- [v2.28.17](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.17) — 2026-12-17
 - [Installation catalog](https://github.com/nunovelasco-creator/M_Healt/releases/tag/catalog)
 - [See versions actually available in M_STORE](https://github.com/nunovelasco-creator/M_STORE#current-status)
 
