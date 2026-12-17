@@ -15,7 +15,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [5dad67df](https://github.com/nunovelasco-creator/M_Healt/commit/5dad67dfe94126014dc0fac80db4a8349bf64566) — 2026-12-17
+- **Latest change on main:** [ac17ae56](https://github.com/nunovelasco-creator/M_Healt/commit/ac17ae5695b1e057c5d0e5c0cba8bf944052e714) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -23,7 +23,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 | Component | Version | Source |
 |---|---|---|
-| M&#95;HEALT | 2.28.19 | [Manifest](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
+| M&#95;HEALT | 2.28.20 | [Manifest](https://github.com/nunovelasco-creator/M_Healt/blob/main/apps/car_vitals/app.json) |
 
 ### Recent releases
 
@@ -37,14 +37,14 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [ac17ae56](https://github.com/nunovelasco-creator/M_Healt/commit/ac17ae5695b1e057c5d0e5c0cba8bf944052e714) · 2026-12-17 — docs: mirror original application documentation
+- [85a25ff6](https://github.com/nunovelasco-creator/M_Healt/commit/85a25ff6858794bcd6279cdf1a5b120f2c0b26b0) · 2026-12-17 — Qualify replacement G31 layer and assert all live pressure glyphs remain unobstructed
+- [a9d60814](https://github.com/nunovelasco-creator/M_Healt/commit/a9d60814dd735364d0726fb89b43862289f851eb) · 2026-12-17 — Fix G31 image rendering for native Recorder layers and retain software preview support
+- [b2f6fbaa](https://github.com/nunovelasco-creator/M_Healt/commit/b2f6fbaa47f23af0d1edd91dba5aebd8a9d611d0) · 2026-12-17 — Candidate 2.28.20: integrate approved G31 artwork into both Tyres cards without changing live readings
 - [5dad67df](https://github.com/nunovelasco-creator/M_Healt/commit/5dad67dfe94126014dc0fac80db4a8349bf64566) · 2026-12-17 — Apply approved premium launcher icon &#40;2.28.19&#41;
 - [910608f2](https://github.com/nunovelasco-creator/M_Healt/commit/910608f2e87321091b120faee6d368fe6e2eb510) · 2026-12-17 — Remove launcher backplate and glow from M&#95;Healt 2.28.18
 - [de09a549](https://github.com/nunovelasco-creator/M_Healt/commit/de09a5497fb2113401813060070b86c9e4030f33) · 2026-12-17 — Qualify foreground-only launcher artwork without changing application logic
 - [149cc9d4](https://github.com/nunovelasco-creator/M_Healt/commit/149cc9d4874529fe1f82c33820770ac11bc51df2) · 2026-12-17 — docs: mirror original application documentation
-- [eeb86082](https://github.com/nunovelasco-creator/M_Healt/commit/eeb8608275af9f5b3bf65f7e2248ef8851e0a919) · 2026-12-17 — Refresh approved M&#95;HEALT launcher icon for 2.28.17
-- [084f1905](https://github.com/nunovelasco-creator/M_Healt/commit/084f1905d54a9cd7f8d99221898bd192286cf125) · 2026-12-17 — docs: mirror original application documentation
-- [8f1a489a](https://github.com/nunovelasco-creator/M_Healt/commit/8f1a489a5cd2904d81d579d30be98ed02ac9682e) · 2026-12-17 — docs: keep generated English strings safe in Python templates
-- [db4e6c0d](https://github.com/nunovelasco-creator/M_Healt/commit/db4e6c0d34af0b756a76293fce41e8dca6fe2195) · 2026-12-17 — docs: use English-only README content and templates
 
 <!-- M-DOCS:END -->
 
