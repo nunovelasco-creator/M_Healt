@@ -6,5 +6,5 @@ s=json.loads((app/"app.json").read_text())
 assert s["id"]=="car_vitals" and s["title"]=="M_HEALT"
 assert s["screens"][0]["title"]=="M_HEALT"
 assert s["texts"]["zh-CN"]["title"]=="M_HEALT"
-assert subprocess.check_output(["git","hash-object",str(app/"icon.png")],text=True).strip()=="23ef096365f3ca9dfd9ec7229bcdb693310c1a34"
+assert subprocess.check_output(["git","hash-object",str(app/"icon.png")],text=True).strip()=="eaad1829208219b0b4c805cf38e7d2772b4f86fd"
 assert (app/"icon.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
