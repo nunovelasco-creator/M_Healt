@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [fad2961e](https://github.com/nunovelasco-creator/M_Healt/commit/fad2961ea490779a57e05dc23de86cb0824f0000) — 2026-12-16
+- **Última alteração na main:** [0f391af0](https://github.com/nunovelasco-creator/M_Healt/commit/0f391af0f3ed6cb5efb99ef2ab410480df67f4e3) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Base upstream registada:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -17,6 +17,7 @@
 
 ### Publicações recentes / Recent releases
 
+- [v2.28.16](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.16) — 2026-12-16
 - [v2.28.10](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.10) — 2026-12-16
 - [v2.28.9](https://github.com/nunovelasco-creator/M_Healt/releases/tag/v2.28.9) — 2026-12-16
 - [Catálogo de instalação](https://github.com/nunovelasco-creator/M_Healt/releases/tag/catalog)
@@ -24,6 +25,7 @@
 
 ### Histórico recente / Recent changes
 
+- [0f391af0](https://github.com/nunovelasco-creator/M_Healt/commit/0f391af0f3ed6cb5efb99ef2ab410480df67f4e3) · 2026-12-16 — docs: mirror original application documentation
 - [fad2961e](https://github.com/nunovelasco-creator/M_Healt/commit/fad2961ea490779a57e05dc23de86cb0824f0000) · 2026-12-16 — Integrate qualified M&#95;HEALT 2.28.16 upstream TPMS
 - [32de6748](https://github.com/nunovelasco-creator/M_Healt/commit/32de67489af0cb5bd6f501e4c716aa8a20145f8e) · 2026-12-16 — docs: mirror original application documentation
 - [e519596f](https://github.com/nunovelasco-creator/M_Healt/commit/e519596f2cb561032d9d4e699f05fdf80b378002) · 2026-12-16 — Use a larger, clearer M&#95;HEALT launcher icon
@@ -31,7 +33,6 @@
 - [ae534418](https://github.com/nunovelasco-creator/M_Healt/commit/ae534418cd244652d3c068678026d8573b09ccfc) · 2026-12-16 — Configure 12-hour guarded upstream qualification and Store publication
 - [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) · 2026-12-16 — docs: mirror original application documentation
 - [f796173b](https://github.com/nunovelasco-creator/M_Healt/commit/f796173b26c50b0efcd731ae27b2d4a54acf47fc) · 2026-12-16 — Import pinned M Vitals source with M&#95;HEALT branding and upstream documentation
-- [4efcb82d](https://github.com/nunovelasco-creator/M_Healt/commit/4efcb82dd7fc008ad1bcb9669683bc86f127b9e0) · 2026-12-16 — Initial commit
 
 <!-- M-DOCS:END -->
 
