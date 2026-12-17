@@ -15,7 +15,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [0f391af0](https://github.com/nunovelasco-creator/M_Healt/commit/0f391af0f3ed6cb5efb99ef2ab410480df67f4e3) — 2026-12-16
+- **Latest change on main:** [db4e6c0d](https://github.com/nunovelasco-creator/M_Healt/commit/db4e6c0d34af0b756a76293fce41e8dca6fe2195) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -35,14 +35,14 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [db4e6c0d](https://github.com/nunovelasco-creator/M_Healt/commit/db4e6c0d34af0b756a76293fce41e8dca6fe2195) · 2026-12-17 — docs: use English-only README content and templates
+- [2ae1d22f](https://github.com/nunovelasco-creator/M_Healt/commit/2ae1d22f50ecedc91b50794482695397b69d0f03) · 2026-12-17 — docs: use English-only README content and templates
+- [d0d79e82](https://github.com/nunovelasco-creator/M_Healt/commit/d0d79e82f04c30353c7d35baea13c3a289dd7563) · 2026-12-17 — docs: use English-only README content and templates
 - [0f391af0](https://github.com/nunovelasco-creator/M_Healt/commit/0f391af0f3ed6cb5efb99ef2ab410480df67f4e3) · 2026-12-16 — docs: mirror original application documentation
 - [fad2961e](https://github.com/nunovelasco-creator/M_Healt/commit/fad2961ea490779a57e05dc23de86cb0824f0000) · 2026-12-16 — Integrate qualified M&#95;HEALT 2.28.16 upstream TPMS
 - [32de6748](https://github.com/nunovelasco-creator/M_Healt/commit/32de67489af0cb5bd6f501e4c716aa8a20145f8e) · 2026-12-16 — docs: mirror original application documentation
 - [e519596f](https://github.com/nunovelasco-creator/M_Healt/commit/e519596f2cb561032d9d4e699f05fdf80b378002) · 2026-12-16 — Use a larger, clearer M&#95;HEALT launcher icon
 - [f3def300](https://github.com/nunovelasco-creator/M_Healt/commit/f3def3001a51ea7bd2c74a69e12b2935b030347d) · 2026-12-16 — Validate original JS plus translation credits and tolerate docs-only commits
-- [ae534418](https://github.com/nunovelasco-creator/M_Healt/commit/ae534418cd244652d3c068678026d8573b09ccfc) · 2026-12-16 — Configure 12-hour guarded upstream qualification and Store publication
-- [a9aceea8](https://github.com/nunovelasco-creator/M_Healt/commit/a9aceea884cb155a93cd58c5abbdd853421dd549) · 2026-12-16 — docs: mirror original application documentation
-- [f796173b](https://github.com/nunovelasco-creator/M_Healt/commit/f796173b26c50b0efcd731ae27b2d4a54acf47fc) · 2026-12-16 — Import pinned M Vitals source with M&#95;HEALT branding and upstream documentation
 
 <!-- M-DOCS:END -->
 
