@@ -28,6 +28,7 @@ const { GearGuess, selectionOf } = require('./kit/car');
 const { Diag } = require('./kit/diag');
 const { DidReader } = require('./kit/dids');
 const { Tpms } = require('./tpms');
+const { drawG31 } = require('./g31-render');
 const TwinDme = require('./kit/twin_dme');
 const { watchCondition } = require('./kit/condition');
 
@@ -1168,11 +1169,7 @@ mgu.run({
             const unitP = pU(), dec = pressU()[4];
             const cx = x + w / 2, top = y + 70, bh = h - 100 + G.toMargin(p.h - h, 26), bw = 150;     // rear tyres: G.MARGIN over the panel's real bottom
             // body: rounded shell, windscreen + rear window, FRONT marker
-            cv.roundRect(cx - bw / 2, top, bw, bh, 52, withAlpha(t.track, 0.9));
-            cv.strokeRoundRect(cx - bw / 2, top, bw, bh, 52, 3, t.tick);
-            cv.roundRect(cx - bw / 2 + 18, top + bh * 0.24, bw - 36, 34, 12, withAlpha(t.tick, 0.45));
-            cv.roundRect(cx - bw / 2 + 22, top + bh * 0.70, bw - 44, 26, 10, withAlpha(t.tick, 0.35));
-            cv.text('Front', cx, top + 36, 20, t.dim, { align: 'center', font: 'bold', spacing: 0.3 });
+            drawG31(cv, cx, top, bh);
             const tyw = 34, tyh = 84, big = w > 900;
             const corners = [['FL', -1, top + 30], ['FR', 1, top + 30], ['RL', -1, top + bh - 30 - tyh], ['RR', 1, top + bh - 30 - tyh]];
             for (const [k, side, ty] of corners) {
@@ -1183,8 +1180,7 @@ mgu.run({
                 // tyre colour: temperature, or the pressure state when temperatures are hidden
                 const tc = !temps ? (G.isNum(pr) ? pc : t.tick) : !G.isNum(temp) ? t.tick : temp < 20 ? t.cold : temp > 105 ? t.crit : temp > 90 ? t.warn : t.accent;
                 const tx0 = side < 0 ? cx - bw / 2 - tyw - 8 : cx + bw / 2 + 8;
-                cv.roundRect(tx0, ty, tyw, tyh, 10, tc);
-                for (let i = 1; i < 4; i++) cv.fillRect(tx0 + 6, ty + i * tyh / 4, tyw - 12, 2, withAlpha(t.bg, 0.35));
+                // Original wheel-box graphics replaced by the G31; live readouts retain their positions and colours.
                 const al = side < 0 ? 'right' : 'left', lx = side < 0 ? tx0 - 26 : tx0 + tyw + 26;
                 const ps = G.fmt(pr, dec), size = (big ? 72 : 56) + (temps ? 0 : 16), py = ty + (temps ? 52 : 62);
                 const pw = cv.text(ps, lx + (side < 0 ? -cv.textWidth(' ' + unitP, 24) : 0), py, size, pc, { align: al, font: 'num' });
@@ -1218,11 +1214,7 @@ mgu.run({
             const unitP = pU(), dec = pressU()[4];
             const cx = x + w / 2, top = y + 70, bh = h - 100 + G.toMargin(p.h - h, 26), bw = 150;
             // body: same shell, windscreen + rear window, FRONT marker as the plain card
-            cv.roundRect(cx - bw / 2, top, bw, bh, 52, withAlpha(t.track, 0.9));
-            cv.strokeRoundRect(cx - bw / 2, top, bw, bh, 52, 3, t.tick);
-            cv.roundRect(cx - bw / 2 + 18, top + bh * 0.24, bw - 36, 34, 12, withAlpha(t.tick, 0.45));
-            cv.roundRect(cx - bw / 2 + 22, top + bh * 0.70, bw - 44, 26, 10, withAlpha(t.tick, 0.35));
-            cv.text('Front', cx, top + 36, 20, t.dim, { align: 'center', font: 'bold', spacing: 0.3 });
+            drawG31(cv, cx, top, bh);
             const tyw = 34, tyh = 84, big = w > 900;
             const frontDrop = 24;
             const corners = [['FL', -1, top + 30 + frontDrop], ['FR', 1, top + 30 + frontDrop],
@@ -1262,8 +1254,7 @@ mgu.run({
             const columnW = Math.max(...wheels.map((q) => q.lineW));
             wheels.forEach((q) => {
                 const { side, ty, tx0, ps, size, py, pc, tc: tyreCol, targetStr, tempStr, tempCol, bat, batLabel, unitStr } = q;
-                cv.roundRect(tx0, ty, tyw, tyh, 10, tyreCol);
-                for (let i = 1; i < 4; i++) cv.fillRect(tx0 + 6, ty + i * tyh / 4, tyw - 12, 2, withAlpha(t.bg, 0.35));
+                // Original wheel-box graphics replaced by the G31; live readouts retain their positions and colours.
                 const edge = side < 0 ? tx0 - 26 : tx0 + tyw + 26;
                 const bx = side < 0 ? edge - columnW : edge;
                 // BAT above the pressure, clear of the big pressure glyphs (top ~ size * 0.75)

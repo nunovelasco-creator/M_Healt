@@ -1,0 +1,39 @@
+name: Qualify G31 Tyres candidate
+on:
+  push:
+    branches: ['candidate/g31-tyres-art']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source and original regressions
+        run: |
+          set -euo pipefail
+          python scripts/check_branding.py
+          for f in apps/car_vitals/*.js; do node --check "$f"; done
+          node -e "require('./apps/car_vitals/g31-asset')"
+          git clone --quiet https://github.com/cauliflowermossgrape/idrive7-apps.git .upstream
+          git -C .upstream checkout --detach 24afb6465027f4b4cb342251ae7ae306c8643086
+          python scripts/prepare_build.py .upstream
+          cd .upstream
+          node kit/tools/test_car_vitals.js
+          node kit/tools/test_vitals_program.js
+          python kit/tools/build.py --store-no-sdk car_vitals
+      - name: Validate packaged candidate
+        run: python scripts/package.py .upstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g31-tyres-candidate
+          path: release/
+          if-no-files-found: error
