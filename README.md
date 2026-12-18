@@ -1,13 +1,31 @@
 # M_HEALT
 
+<!-- M-PROJECT-UPDATE:BEGIN -->
+<img src="apps/car_vitals/icon.png" alt="M_HEALT launcher icon" width="144" />
+
+## Latest project update — 2026-12-18
+
+The chassis tyre-pressure page uses the full-colour high-resolution G31 Touring image, with the front facing up and pressure readings kept unobstructed. The G31 layer was qualified before the HD icon package 2.28.22; central package 2.28.23 uses native-size launcher artwork.
+
+<details>
+<summary>G31 Touring tyre-pressure artwork</summary>
+
+<img src="branding/g31-hd.webp" alt="BMW G31 Touring artwork for the chassis tyre-pressure page" width="260" />
+
+</details>
+
+[Approved HD icon master](https://github.com/nunovelasco-creator/M_STORE/blob/main/branding/hd-352/M_Healt.png) · [Source history](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases)
+<!-- M-PROJECT-UPDATE:END -->
+
+
 <!-- M-DISTRIBUTION:BEGIN -->
 ## M_STORE distribution
 
-**Status checked on 2026-12-17:** Version **2.28.16** is present in the central catalog as experimental (ID `car_vitals`). Physical validation is pending.
+**Status checked on 2026-12-18:** **M_HEALT 2.28.23** is present in the central catalog (installation ID `car_vitals`). Experimental — physical validation pending. The central package version may differ from the source release; catalog inclusion does not itself establish physical validation.
 
 [Current catalog](https://github.com/nunovelasco-creator/M_STORE/blob/main/catalog.json) · [Sync status](https://github.com/nunovelasco-creator/M_STORE/blob/main/status.json) · [Integration policy](https://github.com/nunovelasco-creator/M_STORE/blob/main/UPSTREAM_POLICY.md)
 
-The live catalog takes precedence over this dated snapshot. Catalog inclusion does not establish physical MGU validation.
+The live catalog takes precedence over this dated snapshot.
 <!-- M-DISTRIBUTION:END -->
 
 <!-- M-DOCS:BEGIN -->
@@ -75,8 +93,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 <!-- M-UPSTREAM-DOCS:END -->
 
 Independent BMW MGU adaptation of [M Vitals](https://github.com/cauliflowermossgrape/idrive7-apps/tree/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80/apps/car_vitals). Original layout and logic retained; local changes are limited to name and icon. Original ID `car_vitals` — do not install alongside M Vitals.
-
-![M_HEALT](apps/car_vitals/icon.png)
 
 Historical upstream baseline: [2.28.8 / f4390c44b0ef](https://github.com/cauliflowermossgrape/idrive7-apps/commit/f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80). See current source and distribution versions above; physical validation is pending.
 
