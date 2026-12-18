@@ -15,7 +15,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [b6be96f8](https://github.com/nunovelasco-creator/M_Healt/commit/b6be96f82c3e27050ea854347f6d10bf2d95ba80) — 2026-12-17
+- **Latest change on main:** [ca6b2749](https://github.com/nunovelasco-creator/M_Healt/commit/ca6b274978ba4d54a4456e0db407096c7584c513) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -37,6 +37,7 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 
 ### Recent changes
 
+- [ca6b2749](https://github.com/nunovelasco-creator/M_Healt/commit/ca6b274978ba4d54a4456e0db407096c7584c513) · 2026-12-18 — docs: mirror original application documentation
 - [b6be96f8](https://github.com/nunovelasco-creator/M_Healt/commit/b6be96f82c3e27050ea854347f6d10bf2d95ba80) · 2026-12-17 — Qualify approved HD icon as new immutable 2.28.22 package
 - [f42de183](https://github.com/nunovelasco-creator/M_Healt/commit/f42de1839d7c82f778542e5787f645b196bb9806) · 2026-12-17 — Integrate approved M&#95;STORE HD 352px launcher icon
 - [58cfdf26](https://github.com/nunovelasco-creator/M_Healt/commit/58cfdf2613e23fead780b05f90f0937529db3ffe) · 2026-12-17 — Candidate 2.28.21: replace pixelated G31 with full-colour high-resolution Touring artwork and cached native raster
@@ -44,7 +45,6 @@ The live catalog takes precedence over this dated snapshot. Catalog inclusion do
 - [85a25ff6](https://github.com/nunovelasco-creator/M_Healt/commit/85a25ff6858794bcd6279cdf1a5b120f2c0b26b0) · 2026-12-17 — Qualify replacement G31 layer and assert all live pressure glyphs remain unobstructed
 - [a9d60814](https://github.com/nunovelasco-creator/M_Healt/commit/a9d60814dd735364d0726fb89b43862289f851eb) · 2026-12-17 — Fix G31 image rendering for native Recorder layers and retain software preview support
 - [b2f6fbaa](https://github.com/nunovelasco-creator/M_Healt/commit/b2f6fbaa47f23af0d1edd91dba5aebd8a9d611d0) · 2026-12-17 — Candidate 2.28.20: integrate approved G31 artwork into both Tyres cards without changing live readings
-- [5dad67df](https://github.com/nunovelasco-creator/M_Healt/commit/5dad67dfe94126014dc0fac80db4a8349bf64566) · 2026-12-17 — Apply approved premium launcher icon &#40;2.28.19&#41;
 
 <!-- M-DOCS:END -->
 
