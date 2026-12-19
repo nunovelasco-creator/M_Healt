@@ -33,7 +33,7 @@ The live catalog takes precedence over this dated snapshot.
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [e6c77bc1](https://github.com/nunovelasco-creator/M_Healt/commit/e6c77bc102f1b1954830131e9bb87bc7f2133164) — 2026-12-18
+- **Latest change on main:** [229471bc](https://github.com/nunovelasco-creator/M_Healt/commit/229471bcc31f6006308fcc77b8927138987d882a) — 2026-12-19
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_Healt/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_Healt/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_Healt/actions)
 - **Recorded upstream baseline:** [24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/commit/24afb6465027f4b4cb342251ae7ae306c8643086)
 
@@ -55,6 +55,7 @@ The live catalog takes precedence over this dated snapshot.
 
 ### Recent changes
 
+- [229471bc](https://github.com/nunovelasco-creator/M_Healt/commit/229471bcc31f6006308fcc77b8927138987d882a) · 2026-12-19 — docs: mirror original application documentation
 - [e6c77bc1](https://github.com/nunovelasco-creator/M_Healt/commit/e6c77bc102f1b1954830131e9bb87bc7f2133164) · 2026-12-18 — docs: refresh project status and show approved app artwork
 - [ca6b2749](https://github.com/nunovelasco-creator/M_Healt/commit/ca6b274978ba4d54a4456e0db407096c7584c513) · 2026-12-18 — docs: mirror original application documentation
 - [b6be96f8](https://github.com/nunovelasco-creator/M_Healt/commit/b6be96f82c3e27050ea854347f6d10bf2d95ba80) · 2026-12-17 — Qualify approved HD icon as new immutable 2.28.22 package
@@ -62,7 +63,6 @@ The live catalog takes precedence over this dated snapshot.
 - [58cfdf26](https://github.com/nunovelasco-creator/M_Healt/commit/58cfdf2613e23fead780b05f90f0937529db3ffe) · 2026-12-17 — Candidate 2.28.21: replace pixelated G31 with full-colour high-resolution Touring artwork and cached native raster
 - [ac17ae56](https://github.com/nunovelasco-creator/M_Healt/commit/ac17ae5695b1e057c5d0e5c0cba8bf944052e714) · 2026-12-17 — docs: mirror original application documentation
 - [85a25ff6](https://github.com/nunovelasco-creator/M_Healt/commit/85a25ff6858794bcd6279cdf1a5b120f2c0b26b0) · 2026-12-17 — Qualify replacement G31 layer and assert all live pressure glyphs remain unobstructed
-- [a9d60814](https://github.com/nunovelasco-creator/M_Healt/commit/a9d60814dd735364d0726fb89b43862289f851eb) · 2026-12-17 — Fix G31 image rendering for native Recorder layers and retain software preview support
 
 <!-- M-DOCS:END -->
 
